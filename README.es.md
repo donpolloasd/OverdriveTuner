@@ -16,13 +16,15 @@
 </div>
 
 > [!NOTE]
-> **Versión 3.3.0.** Probado en varias PCs con juegos de Steam, EA, Epic y Minecraft. Todos los ajustes se pueden revertir. La interfaz está en español con traducción al inglés (se cambia en Configuración).
+> **Versión 3.4.0.** Probado en varias PCs con juegos de Steam, EA, Epic y Minecraft. Todos los ajustes se pueden revertir. La interfaz está en español con traducción al inglés (se cambia en Configuración).
 
 > Creado con **Claude Sonnet 5.5 & Claude Opus 5.5** (Anthropic), con la dirección y las pruebas de su autor (Donpolloasd).
 
 ---
 
 ## Funciones
+
+**Modo simple** para los que no saben del tema (un cuestionario de opción múltiple te recomienda los ajustes) y **modo avanzado** con todo lo de abajo: se cambia con **F2**, como en una BIOS.
 
 ### Optimizar
 - **Más de 80 ajustes de rendimiento** para FPS, latencia, gráficos, energía, memoria, red, servicios, privacidad y debloat de Windows 11. Cada uno muestra su nivel de riesgo y tiene un botón **«?»** que explica qué cambia.

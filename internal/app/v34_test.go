@@ -143,3 +143,13 @@ func TestGameLaunch(t *testing.T) {
 		t.Fatal(f.ExecLog)
 	}
 }
+
+func TestUIMode(t *testing.T) {
+	s, base, _ := newTestServer(t)
+	if c, _ := call(t, s, base, "/api/settings", `{"uiMode":"raro"}`, nil); c != 400 {
+		t.Fatal("modo inválido")
+	}
+	if _, b := call(t, s, base, "/api/settings", `{"uiMode":"simple"}`, nil); !strings.Contains(b, `"uiMode":"simple"`) {
+		t.Fatal(b)
+	}
+}

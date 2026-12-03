@@ -16,13 +16,15 @@
 </div>
 
 > [!NOTE]
-> **Version 3.3.0.** Tested on several PCs with Steam, EA, Epic and Minecraft games. Every tweak can be reverted. The interface is in Spanish with an English translation (switch it in Settings).
+> **Version 3.4.0.** Tested on several PCs with Steam, EA, Epic and Minecraft games. Every tweak can be reverted. The interface is in Spanish with an English translation (switch it in Settings).
 
 > Created with **Claude Sonnet 5.5 & Claude Opus 5.5** (Anthropic), directed and tested by its author (Donpolloasd).
 
 ---
 
 ## Features
+
+**Simple mode** for beginners (a multiple-choice questionnaire recommends the tweaks for you) and **advanced mode** with everything below: press **F2** to switch, like in a BIOS.
 
 ### Optimize
 - **80+ performance tweaks** for FPS, latency, graphics, power, memory, network, services, privacy and Windows 11 debloat. Each one shows its risk level and has a **«?»** button that explains what it changes.

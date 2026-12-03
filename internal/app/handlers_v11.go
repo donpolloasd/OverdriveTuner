@@ -39,6 +39,7 @@ type settings struct {
 	LastBuild   int             `json:"lastBuild,omitempty"`   // compilación de Windows vista la última vez
 	PrevBuild   int             `json:"prevBuild,omitempty"`   // la anterior, si Windows se actualizó
 	BuildAt     time.Time       `json:"buildAt,omitempty"`     // cuándo se notó la actualización de Windows
+	UIMode      string          `json:"uiMode,omitempty"`      // simple o advanced (vacío = todavía no se decidió)
 	WinFavs     []string        `json:"winFavs,omitempty"`     // opciones de Windows marcadas como favoritas
 	Fresh       map[string]bool `json:"fresh,omitempty"`       // pasos marcados en «Después de formatear»
 }
@@ -197,6 +198,7 @@ type settingsPatch struct {
 	UIScale     *int            `json:"uiScale"`
 	Theme       *string         `json:"theme"`
 	Home        []string        `json:"home"`
+	UIMode      *string         `json:"uiMode"`
 	Fresh       map[string]bool `json:"fresh"` // pasos de «Después de formatear» (solo los que vienen)
 }
 
@@ -249,6 +251,12 @@ func (p settingsPatch) apply(st *settings) string {
 			return "tema no válido"
 		}
 		st.Theme = *p.Theme
+	}
+	if p.UIMode != nil {
+		if *p.UIMode != "simple" && *p.UIMode != "advanced" {
+			return "modo no válido"
+		}
+		st.UIMode = *p.UIMode
 	}
 	if p.Home != nil {
 		seen := map[string]bool{}

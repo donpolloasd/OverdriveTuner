@@ -22,6 +22,12 @@ type Release struct {
 
 // Releases va de la más nueva a la más vieja.
 var Releases = []Release{
+	{"3.4.0", "Modo simple, modo avanzado (F2) y cuestionario para optimizar", []Change{
+		{"Modo simple", "Para quien no sabe del tema: un menú corto (Inicio, Optimizar mi PC, Jugar, Limpiar, Revisar mi PC y Ayuda) con botones grandes y explicaciones simples. Es el modo con el que arrancan las instalaciones nuevas."},
+		{"Modo avanzado (F2)", "Como en una BIOS: F2 o el botón grande «MODO AVANZADO» muestra todos los ajustes y herramientas, y F2 vuelve al simple. Si ya usabas el programa, seguís en el avanzado."},
+		{"Optimizar mi PC", "Un cuestionario de opción múltiple (para qué usás la PC, qué juegos, cómo anda, qué te molesta, qué cosas de Windows usás y cuánto querés cambiar) que arma la recomendación. Antes de aplicar ves la lista y podés sacar lo que no quieras."},
+		{"Jugar y Revisar mi PC", "Prender los FPS en el juego y abrir tus juegos con su perfil desde una sola pantalla, y un semáforo que muestra solo lo que hay que arreglar."},
+	}},
 	{"3.3.0", "Pruebas de rendimiento, arranque optimizado y asistente de problemas", []Change{
 		{"Pruebas de rendimiento", "Sección nueva para medir el procesador (un núcleo y todos), la velocidad y la latencia de la RAM y la lectura y escritura de los discos, con un ranking de tus propios resultados. Incluye una prueba de estabilidad que comprueba cada cuenta y detecta si el procesador baja la velocidad (throttling)."},
 		{"Arranque optimizado", "En Modo juego, cada perfil puede guardar cómo se abre el juego (lo busca solo en Steam, Epic, EA, GOG y Ubisoft). «Jugar» abre el overlay, que aplica el perfil, y después el juego; al cerrarlo todo vuelve a como estaba."},
@@ -255,6 +261,12 @@ func Since(installed string) []Release {
 // English tiene la traducción de las versiones nuevas (desde la 3.1.0). Las anteriores solo están en
 // español: si falta una versión, se muestra en español.
 var English = map[string]Release{
+	"3.4.0": {Title: "Simple mode, advanced mode (F2) and an optimization questionnaire", Changes: []Change{
+		{"Simple mode", "For people who do not know much about this: a short menu (Home, Optimize my PC, Play, Clean up, Check my PC and Help) with big buttons and plain explanations. New installs start in this mode."},
+		{"Advanced mode (F2)", "Like in a BIOS: F2 or the big «ADVANCED MODE» button shows every tweak and tool, and F2 goes back to simple. If you already used the program, you stay in advanced."},
+		{"Optimize my PC", "A multiple-choice questionnaire (what you use the PC for, which games, how it runs, what bothers you, which Windows features you use and how much to change) that builds the recommendation. Before applying you see the list and can remove whatever you do not want."},
+		{"Play and Check my PC", "Turn on in-game FPS and open your games with their profile from a single screen, and a traffic light that shows only what needs fixing."},
+	}},
 	"3.3.0": {Title: "Performance tests, optimized launch and troubleshooting assistant", Changes: []Change{
 		{"Performance tests", "New section to measure the processor (single core and all cores), RAM speed and latency, and drive read and write speed, with a ranking of your own results. It includes a stability test that checks every calculation and detects whether the processor slows down (throttling)."},
 		{"Optimized launch", "In Game mode, each profile can store how the game is opened (it finds it by itself in Steam, Epic, EA, GOG and Ubisoft). «Play» opens the overlay, which applies the profile, and then the game; when you close it everything goes back to how it was."},

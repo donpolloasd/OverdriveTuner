@@ -1020,9 +1020,10 @@ window.alert = m => _alert(trDialog(m));
   ["Ese programa ya no está en esa carpeta. Buscalo de nuevo.", "That program is no longer in that folder. Look for it again."],
   ["Programada. Todavía no corrió", "Scheduled. It has not run yet"],
   ["Programada. Todavía no corrió. Última vez, {}", "Scheduled. It has not run yet. Last time, {1}"],
-  ["Versión {} del {} (hace {} meses). Puede haber una más nueva con mejoras de estabilidad, compatibilidad de RAM y seguridad: revisá la página de soporte de tu placa ({}). Actualizarla la hacés vos, siguiendo las instrucciones del fabricante; nunca la interrumpas.", "Version {1} from {2} ({3} months ago). There may be a newer one with stability, RAM compatibility and security improvements: check your motherboard support page ({4}). You update it yourself, following the manufacturer's instructions; never interrupt it."],
   ["Personalizado", "Custom"],
   ["Cloudflare sin malware", "Cloudflare no malware"],
   ["no se pudo actualizar (código {}) {}", "could not be updated (code {1}) {2}"],
   ["Windows no dejó usar el audio ({})", "Windows did not allow using audio ({1})"],
 ].forEach(([a, b]) => T(a, b));
+// Va primero: la regla general «Versión {} del {}.» también coincidiría con esta frase larga.
+T(...["Versión {} del {} (hace {} meses). Puede haber una más nueva con mejoras de estabilidad, compatibilidad de RAM y seguridad: revisá la página de soporte de tu placa ({}). Actualizarla la hacés vos, siguiendo las instrucciones del fabricante; nunca la interrumpas.", "Version {1} from {2} ({3} months ago). There may be a newer one with stability, RAM compatibility and security improvements: check your motherboard support page ({4}). You update it yourself, following the manufacturer's instructions; never interrupt it."]); PATTERNS.unshift(PATTERNS.pop());

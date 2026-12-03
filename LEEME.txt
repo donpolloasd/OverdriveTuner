@@ -429,3 +429,12 @@ Pestaña Overlay, «Fuente de FPS»: Automática (PresentMon primero y RTSS si P
 - Atajos nuevos (vienen apagados): silenciar el micrófono, liberar RAM y abrir OverdriveTuner.
 - El buscador (Ctrl+K) también encuentra herramientas, programas para instalar y opciones de Windows.
 - Probado en la PC de pruebas: benchmarks, disco, micrófono (silenciar y grabar), lista de winget y de opciones de Windows, y la interfaz en español e inglés. Sin probar todavía: los atajos y el panel nuevo dentro de un juego, la prueba de estabilidad larga y la temperatura del SSD con permisos de administrador.
+
+== Versión 3.4.0 ==
+- Modo simple: menú corto (Inicio, Optimizar mi PC, Jugar, Limpiar, Revisar mi PC y Ayuda), botones grandes y explicaciones sin términos técnicos. Las instalaciones nuevas arrancan en este modo; quien ya usaba el programa sigue en el avanzado.
+- Modo avanzado: F2 (o el botón grande «MODO AVANZADO (F2)» de la barra lateral) muestra todo lo de siempre; F2 vuelve al simple. El programa recuerda el modo elegido.
+- «Optimizar mi PC»: cuestionario de opción múltiple de hasta 8 preguntas (uso de la PC, tipo de juegos, escritorio o notebook, cómo anda, qué molesta, qué cosas de Windows se usan, cuánto cambiar y extras). Arma la recomendación agrupada en palabras simples, con casillas para sacar lo que no se quiera. Antes de aplicar guarda una copia de la configuración y crea un punto de restauración. Nunca incluye ajustes avanzados ni los que molestan a los anti-cheat, y no toca lo que el usuario marcó que usa (Xbox, OneDrive, la búsqueda, Copilot, Teams…). Reemplaza al asistente de la primera vez.
+- «Jugar»: prender los FPS en el juego, elegir cómo se ven, silenciar notificaciones y abrir los juegos con su perfil.
+- «Revisar mi PC»: semáforo verde, amarillo o rojo con solo lo que hay que arreglar.
+- Arreglos: los botones grandes (como DRIVERS) usaban una letra que no existía en los estilos; el aviso de BIOS vieja quedaba a medio traducir en inglés.
+- Probado en la app de demostración, en español e inglés. Sin probar todavía en otras PCs.
