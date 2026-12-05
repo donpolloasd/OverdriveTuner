@@ -438,3 +438,9 @@ Pestaña Overlay, «Fuente de FPS»: Automática (PresentMon primero y RTSS si P
 - «Revisar mi PC»: semáforo verde, amarillo o rojo con solo lo que hay que arreglar.
 - Arreglos: los botones grandes (como DRIVERS) usaban una letra que no existía en los estilos; el aviso de BIOS vieja quedaba a medio traducir en inglés.
 - Probado en la app de demostración, en español e inglés. Sin probar todavía en otras PCs.
+
+== Versión 3.4.1 ==
+- Arreglo: en «Espacio en disco», el botón «Explorador» abría «Documentos» en vez de la carpeta cuando la ruta tenía espacios (Go pasaba el argumento entero entre comillas y el Explorador espera /select,"ruta"). Ahora abre la carpeta con el archivo marcado.
+- Mapa: debajo de cada carpeta se listan sus 40 archivos más grandes (se leen en el momento, sin descargar los que están solo en OneDrive), cada uno con «Explorador» y «Papelera».
+- Archivos y carpetas protegidos (Windows, programas instalados, archivos de paginación): ahora dicen «Protegido» y explican por qué no se borran, en vez de no mostrar el botón.
+- Probado en la PC de pruebas con la app real (sin permisos de administrador): Explorador y Papelera desde «Archivos más grandes» y desde el Mapa.

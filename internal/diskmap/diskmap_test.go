@@ -83,3 +83,23 @@ func TestProtected(t *testing.T) {
 		}
 	}
 }
+
+func TestExplorerArgsAndFilesIn(t *testing.T) {
+	if got := explorerArgs(`C:\Windows\explorer.exe`, `C:\a b\c.txt`); got != `"C:\Windows\explorer.exe" /select,"C:\a b\c.txt"` {
+		t.Fatal(got)
+	}
+	if ShowInExplorer(nil, `C:\no\existe\nada.txt`) == nil {
+		t.Fatal("si no existe, avisa")
+	}
+	dir := t.TempDir()
+	_ = os.WriteFile(filepath.Join(dir, "chico.txt"), make([]byte, 10), 0o644)
+	_ = os.WriteFile(filepath.Join(dir, "grande.txt"), make([]byte, 1000), 0o644)
+	_ = os.Mkdir(filepath.Join(dir, "carpeta"), 0o755)
+	l := FilesIn(dir, 1)
+	if len(l) != 1 || l[0].Name != "grande.txt" || l[0].Size != 1000 {
+		t.Fatalf("%+v", l)
+	}
+	if len(FilesIn(filepath.Join(dir, "no-existe"), 5)) != 0 {
+		t.Fatal("carpeta que no existe: lista vacía")
+	}
+}

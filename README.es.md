@@ -16,7 +16,7 @@
 </div>
 
 > [!NOTE]
-> **Versión 3.4.0.** Probado en varias PCs con juegos de Steam, EA, Epic y Minecraft. Todos los ajustes se pueden revertir. La interfaz está en español con traducción al inglés (se cambia en Configuración).
+> **Versión 3.4.1.** Probado en varias PCs con juegos de Steam, EA, Epic y Minecraft. Todos los ajustes se pueden revertir. La interfaz está en español con traducción al inglés (se cambia en Configuración).
 
 > Creado con **Claude Sonnet 5.5 & Claude Opus 5.5** (Anthropic), con la dirección y las pruebas de su autor (Donpolloasd).
 

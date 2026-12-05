@@ -121,7 +121,11 @@ func (s *Server) handleSpaceDir(w http.ResponseWriter, r *http.Request) {
 		fail(w, 404, "Esa carpeta no está en el análisis.")
 		return
 	}
-	writeJSON(w, map[string]any{"view": v, "root": res.RootPath, "protected": diskmap.Protected(v.Path)})
+	prot := make([]bool, len(v.Kids)) // qué subcarpetas no se pueden mandar a la Papelera
+	for i, k := range v.Kids {
+		prot[i] = diskmap.Protected(filepath.Join(v.Path, k.Name))
+	}
+	writeJSON(w, map[string]any{"view": v, "root": res.RootPath, "protected": diskmap.Protected(v.Path), "kidsProtected": prot, "files": diskmap.FilesIn(v.Path, 40)})
 }
 
 // handleSpaceTop devuelve los archivos más grandes y el espacio por tipo.

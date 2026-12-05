@@ -28,7 +28,7 @@ import (
 var assets embed.FS
 
 // Version del programa.
-const Version = "3.4.0"
+const Version = "3.4.1"
 
 // Server es el backend de la interfaz.
 type Server struct {

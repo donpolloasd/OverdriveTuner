@@ -65,7 +65,7 @@ async function renderSpace(m) {
   try { top = await api("space/top"); } catch (e) { el.innerHTML = `<div class="banner bad">${esc(e.message)}</div>`; return; }
   if (spaceTab === "files") {
     el.innerHTML = `<div class="list">${top.files.map((f, i) => `<div class="row"><div style="min-width:0"><h4>${esc(f.path.split("\\").pop())} <span class="tag">${gb(f.size)}</span></h4><p class="note sp-path">${esc(f.path)}</p></div>
-      <span class="bar"><button class="btn" data-op="${i}">Explorador</button>${f.protected ? "" : `<button class="btn danger" data-rc="${i}">Papelera</button>`}</span></div>`).join("")}</div>`;
+      <span class="bar"><button class="btn" data-op="${i}">Explorador</button>${f.protected ? `<span class="tag" title="${tt("Es de Windows o de un programa instalado: borrarlo puede romper algo.", "It belongs to Windows or an installed program: deleting it can break something.")}">${tt("Protegido", "Protected")}</span>` : `<button class="btn danger" data-rc="${i}">Papelera</button>`}</span></div>`).join("")}</div>`;
     el.querySelectorAll("[data-op]").forEach(b => b.onclick = () => spaceOpen(top.files[+b.dataset.op].path));
     el.querySelectorAll("[data-rc]").forEach(b => b.onclick = () => { const f = top.files[+b.dataset.rc]; spaceRecycle(f.path, f.size, () => renderSpace(m)); });
   } else {
@@ -81,7 +81,8 @@ async function spaceMap(el, m) {
   // Migas de pan: de la raíz analizada a la carpeta actual.
   const rel = v.path.length > root.length ? v.path.slice(root.length).replace(/^\\/, "").split("\\") : [];
   const crumbs = [[root, root]].concat(rel.map((p, i) => [p, joinPath(root, rel.slice(0, i + 1).join("\\"))]));
-  const items = v.kids.map(k => ({ name: k.name, size: k.size, files: k.files, dir: true }));
+  const files = d.files || [], kp = d.kidsProtected || [];
+  const items = v.kids.map((k, i) => ({ name: k.name, size: k.size, files: k.files, dir: true, prot: !!kp[i] }));
   if (v.loose > 0) items.push({ name: "Archivos en esta carpeta", size: v.loose, loose: true });
   if (v.others > 0) items.push({ name: "Otras carpetas", size: v.others, loose: true });
   items.sort((a, b) => b.size - a.size);
@@ -89,7 +90,9 @@ async function spaceMap(el, m) {
     <div class="sp-map" id="spMap"></div>
     <div class="list" style="margin-top:12px">${items.slice(0, 60).map((it, i) => `<div class="row"><div style="flex:1;min-width:0"><h4>${it.dir ? `<a href="#" data-cd="${esc(joinPath(v.path, it.name))}">${esc(it.name)}</a>` : esc(it.name)}</h4>
       <div class="sp-bar"><i style="width:${v.size ? (it.size / v.size * 100).toFixed(1) : 0}%"></i></div><p class="note">${gb(it.size)} · ${v.size ? (it.size / v.size * 100).toFixed(1) : 0}%${it.files ? ` · ${Number(it.files).toLocaleString()} archivos` : ""}</p></div>
-      ${it.dir ? `<span class="bar"><button class="btn" data-op="${i}">Explorador</button><button class="btn danger" data-rc="${i}">Papelera</button></span>` : ""}</div>`).join("")}</div>`;
+      ${it.dir ? `<span class="bar"><button class="btn" data-op="${i}">Explorador</button>${it.prot ? `<span class="tag">${tt("Protegido", "Protected")}</span>` : `<button class="btn danger" data-rc="${i}">Papelera</button>`}</span>` : ""}</div>`).join("")}</div>
+    ${files.length ? `<h4 style="margin:18px 0 4px">${tt("Archivos en esta carpeta", "Files in this folder")}</h4><div class="list">${files.map((f, i) => `<div class="row"><div style="min-width:0"><h4>${esc(f.name)} <span class="tag">${gb(f.size)}</span></h4></div>
+      <span class="bar"><button class="btn" data-fop="${i}">Explorador</button>${f.protected ? `<span class="tag" title="${tt("Es de Windows o de un programa instalado: borrarlo puede romper algo.", "It belongs to Windows or an installed program: deleting it can break something.")}">${tt("Protegido", "Protected")}</span>` : `<button class="btn danger" data-frc="${i}">Papelera</button>`}</span></div>`).join("")}</div>` : ""}`;
   const box = $("#spMap"), W = box.clientWidth, H = box.clientHeight;
   box.innerHTML = treemap(items, 0, 0, W, H).map((r, i) => {
     const big = r.w > 70 && r.h > 34;
@@ -98,6 +101,8 @@ async function spaceMap(el, m) {
   el.querySelectorAll("[data-cd]").forEach(a => a.onclick = e => { e.preventDefault(); spacePath = a.dataset.cd; spaceMap(el, m); });
   el.querySelectorAll("[data-op]").forEach(b => b.onclick = () => spaceOpen(joinPath(v.path, items[+b.dataset.op].name)));
   el.querySelectorAll("[data-rc]").forEach(b => b.onclick = () => { const it = items[+b.dataset.rc]; spaceRecycle(joinPath(v.path, it.name), it.size, () => spaceMap(el, m)); });
+  el.querySelectorAll("[data-fop]").forEach(b => b.onclick = () => spaceOpen(joinPath(v.path, files[+b.dataset.fop].name)));
+  el.querySelectorAll("[data-frc]").forEach(b => b.onclick = () => { const f = files[+b.dataset.frc]; spaceRecycle(joinPath(v.path, f.name), f.size, () => spaceMap(el, m)); });
 }
 
 async function spaceDups(el, m, run) {

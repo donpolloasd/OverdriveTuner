@@ -22,6 +22,11 @@ type Release struct {
 
 // Releases va de la más nueva a la más vieja.
 var Releases = []Release{
+	{"3.4.1", "Arreglos en Espacio en disco", []Change{
+		{"Botón Explorador", "En «Espacio en disco» abría «Documentos» en vez de la carpeta cuando la ruta tenía espacios. Ahora abre la carpeta con el archivo marcado."},
+		{"Archivos en el Mapa", "Debajo de cada carpeta salen sus archivos más grandes, cada uno con «Explorador» y «Papelera». Antes solo se podía actuar sobre carpetas."},
+		{"Archivos protegidos", "Los archivos y carpetas de Windows o de programas instalados ahora dicen «Protegido» y explican por qué no se pueden mandar a la Papelera."},
+	}},
 	{"3.4.0", "Modo simple, modo avanzado (F2) y cuestionario para optimizar", []Change{
 		{"Modo simple", "Para quien no sabe del tema: un menú corto (Inicio, Optimizar mi PC, Jugar, Limpiar, Revisar mi PC y Ayuda) con botones grandes y explicaciones simples. Es el modo con el que arrancan las instalaciones nuevas."},
 		{"Modo avanzado (F2)", "Como en una BIOS: F2 o el botón grande «MODO AVANZADO» muestra todos los ajustes y herramientas, y F2 vuelve al simple. Si ya usabas el programa, seguís en el avanzado."},
@@ -261,6 +266,11 @@ func Since(installed string) []Release {
 // English tiene la traducción de las versiones nuevas (desde la 3.1.0). Las anteriores solo están en
 // español: si falta una versión, se muestra en español.
 var English = map[string]Release{
+	"3.4.1": {Title: "Disk space fixes", Changes: []Change{
+		{"Explorer button", "In «Disk space» it opened «Documents» instead of the folder when the path had spaces. Now it opens the folder with the file selected."},
+		{"Files in the Map", "Under each folder you now see its largest files, each with «Explorer» and «Recycle Bin». Before, you could only act on folders."},
+		{"Protected files", "Windows and installed-program files and folders now say «Protected» and explain why they cannot be sent to the Recycle Bin."},
+	}},
 	"3.4.0": {Title: "Simple mode, advanced mode (F2) and an optimization questionnaire", Changes: []Change{
 		{"Simple mode", "For people who do not know much about this: a short menu (Home, Optimize my PC, Play, Clean up, Check my PC and Help) with big buttons and plain explanations. New installs start in this mode."},
 		{"Advanced mode (F2)", "Like in a BIOS: F2 or the big «ADVANCED MODE» button shows every tweak and tool, and F2 goes back to simple. If you already used the program, you stay in advanced."},

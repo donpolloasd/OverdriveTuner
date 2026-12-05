@@ -16,7 +16,7 @@
 </div>
 
 > [!NOTE]
-> **Version 3.4.0.** Tested on several PCs with Steam, EA, Epic and Minecraft games. Every tweak can be reverted. The interface is in Spanish with an English translation (switch it in Settings).
+> **Version 3.4.1.** Tested on several PCs with Steam, EA, Epic and Minecraft games. Every tweak can be reverted. The interface is in Spanish with an English translation (switch it in Settings).
 
 > Created with **Claude Sonnet 5.5 & Claude Opus 5.5** (Anthropic), directed and tested by its author (Donpolloasd).
 

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 
@@ -80,8 +81,46 @@ func ShowInExplorer(sys system.System, p string) error {
 	if _, err := os.Stat(p); err != nil {
 		return errors.New("ya no existe")
 	}
-	_, _, _ = sys.Exec(15*time.Second, "explorer.exe", "/select,"+p) // el Explorador devuelve 1 aunque abra bien
-	return nil
+	if strings.ContainsAny(p, "\"\x00\n\r") {
+		return errors.New("ruta no válida")
+	}
+	return explorerSelect(p)
+}
+
+// explorerArgs arma la línea de comandos del Explorador: /select,"ruta".
+func explorerArgs(exe, p string) string {
+	return `"` + exe + `" /select,"` + p + `"`
+}
+
+// FileEntry es un archivo de una carpeta (para mostrar los más grandes con sus botones).
+type FileEntry struct {
+	Name      string `json:"name"`
+	Size      int64  `json:"size"`
+	Protected bool   `json:"protected"`
+}
+
+// FilesIn lee los archivos que están directo en una carpeta y devuelve los n más grandes. Lee solo los datos
+// del archivo, sin abrirlo: los que están solo en la nube (OneDrive) no se descargan.
+func FilesIn(dir string, n int) []FileEntry {
+	ents, err := os.ReadDir(dir)
+	if err != nil {
+		return []FileEntry{}
+	}
+	out := []FileEntry{}
+	for _, e := range ents {
+		if e.IsDir() || e.Type()&os.ModeSymlink != 0 {
+			continue
+		}
+		if fi, err := e.Info(); err == nil {
+			p := filepath.Join(dir, e.Name())
+			out = append(out, FileEntry{e.Name(), fi.Size(), Protected(p)})
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Size > out[j].Size })
+	if len(out) > n {
+		out = out[:n]
+	}
+	return out
 }
 
 // Volume es una unidad con su tamaño y espacio libre.
